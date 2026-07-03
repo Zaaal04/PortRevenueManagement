@@ -1,0 +1,132 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  html {
+    font-size: 18px; /* Increased by 2px from standard 16px browser base to scale global layout typography */
+  }
+
+  body {
+    font-family: 'Inter', system-ui, -apple-system, sans-serif;
+    background-color: rgb(244, 247, 249);
+    margin: 0;
+    padding: 0;
+    min-height: 100vh;
+  }
+
+  #root {
+    min-height: 100vh;
+  }
+}
+
+@layer components {
+  .watermark-bg {
+    position: relative;
+    min-height: 100vh;
+  }
+
+  .watermark-bg::before {
+    content: '';
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background-image: url('/cpt.jpg');
+    background-repeat: no-repeat;
+    background-position: center;
+    background-size: 80% auto;
+    opacity: 0.06;
+    z-index: 0;
+    pointer-events: none;
+  }
+
+  .watermark-bg::after {
+    content: '';
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background-color: rgba(244, 247, 249, 0.94);
+    z-index: 0;
+    pointer-events: none;
+  }
+
+  .watermark-bg > * {
+    position: relative;
+    z-index: 1;
+  }
+
+  .glass-card {
+    background: rgba(255, 255, 255, 0.7);
+    backdrop-filter: blur(20px);
+    -webkit-backdrop-filter: blur(20px);
+    border: 1px solid rgba(255, 255, 255, 0.3);
+    border-radius: 20px;
+    box-shadow: 0 15px 35px rgba(0, 0, 0, 0.1);
+  }
+
+  .kpi-card {
+    @apply bg-white rounded-xl shadow-md border border-gray-100 p-6;
+    transition: transform 0.2s ease, box-shadow 0.2s ease;
+  }
+
+  .kpi-card:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 8px 25px rgba(0, 51, 102, 0.12);
+  }
+
+  .tab-btn {
+    @apply px-6 py-3 text-sm font-semibold rounded-lg transition-all duration-200;
+  }
+
+  .tab-btn-active {
+    @apply bg-copa-navy text-white shadow-lg;
+  }
+
+  .tab-btn-inactive {
+    @apply bg-white text-copa-navy border border-gray-200 hover:bg-gray-50;
+  }
+
+  .copa-btn {
+    @apply bg-copa-navy text-white font-bold py-3 px-6 rounded-xl border-none;
+    @apply transition-all duration-300 hover:bg-copa-light;
+    @apply focus:outline-none focus:ring-2 focus:ring-copa-blue focus:ring-offset-2;
+  }
+
+  .copa-input {
+    @apply w-full px-4 py-3 rounded-xl border border-gray-200 bg-white;
+    @apply text-gray-800 placeholder-gray-400;
+    @apply focus:outline-none focus:ring-2 focus:ring-copa-blue focus:border-transparent;
+    @apply transition-all duration-200;
+  }
+
+  .copa-select {
+    @apply w-full px-4 py-3 rounded-xl border border-gray-200 bg-white;
+    @apply text-gray-800;
+    @apply focus:outline-none focus:ring-2 focus:ring-copa-blue focus:border-transparent;
+    @apply transition-all duration-200 appearance-none;
+    background-image: url("data:image/svg+xml,%3csvg xmlns='http://www.w3.org/2000/svg' fill='none' viewBox='0 0 20 20'%3e%3cpath stroke='%236b7280' stroke-linecap='round' stroke-linejoin='round' stroke-width='1.5' d='M6 8l4 4 4-4'/%3e%3c/svg%3e");
+    background-position: right 0.75rem center;
+    background-repeat: no-repeat;
+    background-size: 1.5em 1.5em;
+    padding-right: 2.5rem;
+  }
+
+  /* Custom scrollbar */
+  .custom-scrollbar::-webkit-scrollbar {
+    width: 6px;
+  }
+  .custom-scrollbar::-webkit-scrollbar-track {
+    background: transparent;
+  }
+  .custom-scrollbar::-webkit-scrollbar-thumb {
+    background: #cbd5e1;
+    border-radius: 3px;
+  }
+  .custom-scrollbar::-webkit-scrollbar-thumb:hover {
+    background: #94a3b8;
+  }
+}
